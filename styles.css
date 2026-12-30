@@ -35,12 +35,16 @@ svg{display:block;width:100%;overflow:visible}
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;background:var(--bg);padding:8px;z-index:9}
 
 .top,.hero,#intro{color-scheme:dark;background:#1c0b2b;color:#fff}
-.top>div{display:flex;justify-content:space-between;gap:16px;padding-block:14px}
+:root{--nav:52px}
+.top{position:sticky;top:0;z-index:5}
+.top>div{display:flex;justify-content:space-between;align-items:center;gap:16px;height:var(--nav)}
+#story,#projects,#education,#skills{scroll-margin-top:var(--nav)}
 .top nav{display:flex;gap:26px}
-.top a{text-decoration:none;padding-block:10px}.top a:hover{text-decoration:underline}
+.top a{text-decoration:none;padding-block:10px;color:#d9c6e6;box-shadow:inset 0 0 #ffc15e;transition:color .2s,box-shadow .2s}.top a:hover{color:#fff}
+.top a[aria-current]{color:#fff;font-weight:650;box-shadow:inset 0 -3px #ffc15e}
 #theme{color:var(--soft);padding:10px 0;white-space:nowrap}#theme:hover{color:var(--ink)}
 
-.hero>div{min-height:min(calc(100svh - 74px),820px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,76px);align-items:center;padding-block:28px 56px}
+.hero>div{min-height:min(calc(100svh - var(--nav)),820px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,76px);align-items:center;padding-block:28px 56px}
 h1{font-size:clamp(39px,5.1vw,66px);font-weight:750;line-height:1.02;letter-spacing:-.038em}
 .lead{font-size:clamp(18px,1.55vw,20px);margin-top:26px;max-width:33em;text-wrap:pretty}
 .hero .lead{color:#e6d9ee}
@@ -78,7 +82,7 @@ circle{transition:transform .9s cubic-bezier(.3,.8,.25,1),opacity .5s,fill .5s}
 
 .storyhead{padding-block:clamp(64px,8vw,112px) 36px}
 .storyhead h2{max-width:19em}.storyhead p{color:var(--soft);margin-top:18px;max-width:38em}
-.career{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line)}
+.career{position:sticky;top:var(--nav);z-index:3;background:var(--bg);border-bottom:1px solid var(--line)}
 .career ol{display:flex;gap:3px}
 .career li{flex-basis:0;min-width:46px}
 .career a{display:block;padding:12px 0 9px;text-decoration:none;font-size:14px;color:var(--soft);white-space:nowrap}
@@ -90,7 +94,7 @@ circle{transition:transform .9s cubic-bezier(.3,.8,.25,1),opacity .5s,fill .5s}
 .rail{height:0;position:relative}
 #head{position:absolute;left:0;bottom:29px;width:3px;height:22px;margin-left:-1px;border-radius:2px;background:var(--ink);box-shadow:0 0 0 2px var(--bg)}
 
-.scene{position:relative;height:calc(100svh - 56px);min-height:560px;max-height:1000px;overflow:hidden;color:#fff;isolation:isolate}
+.scene{position:relative;height:calc(100svh - 56px - var(--nav));min-height:560px;max-height:1000px;overflow:hidden;color:#fff;isolation:isolate}
 .scene.ink{color:#2a0f2e}
 .art{position:absolute;inset:0;height:100%;z-index:-1}
 .scene .wrap{padding-top:clamp(56px,13vh,130px)}
@@ -134,17 +138,18 @@ circle{transition:transform .9s cubic-bezier(.3,.8,.25,1),opacity .5s,fill .5s}
 
 .scrolly{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,104px)}
 .stage>*{transition:opacity .3s}
-.stage{order:2;position:sticky;top:60px;height:calc(100vh - 60px);max-height:820px;display:flex;flex-direction:column;justify-content:center}
+.stage{order:2;position:sticky;top:calc(60px + var(--nav));height:calc(100vh - 60px - var(--nav));max-height:820px;display:flex;flex-direction:column;justify-content:center}
 .stage .big{font-size:clamp(60px,7.4vw,104px);font-weight:750;letter-spacing:-.05em;line-height:.95}
 .biglabel{font-size:20px;font-weight:600;margin:8px 0 26px}
 .note{color:var(--soft);margin-top:20px}
 .dots{max-height:52vh}
 .dots text{font-size:17px;font-weight:600;fill:var(--ink)}
 .dots circle{fill:var(--c)}
-.chapter{scroll-margin-top:56px}
+.chapter{scroll-margin-top:calc(56px + var(--nav))}
 .step{min-height:78vh;display:flex;flex-direction:column;justify-content:center;padding-block:44px}
 /* The last step fills the stage so the pinned chart never slides under the timeline. */
-.step:last-child{min-height:calc(100vh - 60px)}
+.step{scroll-margin-top:calc(60px + var(--nav))}
+.step:last-child{min-height:calc(100vh - 60px - var(--nav))}
 .role{font-size:21px;font-weight:700;line-height:1.3;position:relative}
 .role i{display:block;width:16px;height:16px;border-radius:50%;background:var(--c);margin-bottom:14px}
 .role span{display:block;font-size:16px;font-weight:400;color:var(--soft);margin-top:6px}
@@ -200,13 +205,13 @@ footer .quiet{background:none;color:#fff}
   .highlights{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 24px;margin-top:32px}
   .scrolly{display:block}
   /* The chart pins above the text on small screens. */
-  .stage{top:44px;z-index:2;height:auto;background:var(--bg);display:grid;grid-template-columns:minmax(0,1fr) 172px;grid-template-rows:auto auto 1fr;column-gap:16px;padding-block:16px;border-bottom:1px solid var(--line)}
+  .stage{top:calc(44px + var(--nav));z-index:2;height:auto;background:var(--bg);display:grid;grid-template-columns:minmax(0,1fr) 172px;grid-template-rows:auto auto 1fr;column-gap:16px;padding-block:16px;border-bottom:1px solid var(--line)}
   .stage .big{font-size:42px;align-self:end}
   .biglabel{font-size:16px;line-height:1.3;margin:4px 0 0}
   .note{font-size:14px;line-height:1.35;margin-top:6px;min-height:4.1em}
   .dots{grid-column:2;grid-row:1/4;height:150px}
   .dots text{font-size:34px}
-  .step,.step:last-child{min-height:0;padding-block:36px;scroll-margin-top:215px}
+  .step,.step:last-child{min-height:0;padding-block:36px;scroll-margin-top:calc(215px + var(--nav))}
 
   #prologue{grid-template-columns:minmax(0,1fr)}
   #prologue img{max-width:220px}
@@ -220,15 +225,15 @@ footer .quiet{background:none;color:#fff}
   .career li{min-width:40px}
   .career span{display:none}
   .career a{padding-block:18px 12px}
-  .top nav{gap:14px}.top a,#theme{font-size:15px}
+  :root{--nav:44px}.top nav{gap:14px}.top a,#theme{font-size:15px}
   .firms{grid-template-columns:repeat(2,minmax(0,1fr))}
   .logo{height:52px;min-width:52px;padding:9px}.who{gap:12px}.who p{font-size:15px}.who span:not(.logo){font-size:18px}
   .moon{display:none}
   .projects{grid-template-columns:minmax(0,1fr)}
   .highlights p{font-size:16px}
   .highlights b{font-size:33px}
-  .chapter{scroll-margin-top:44px}
-  .scene{height:calc(100svh - 44px)}
+  .chapter{scroll-margin-top:calc(44px + var(--nav))}
+  .scene{height:calc(100svh - 44px - var(--nav))}
   .scene .wrap{padding-top:44px}
   #head{bottom:8px}
 }

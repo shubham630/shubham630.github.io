@@ -203,7 +203,18 @@
   const segments = $$('.career li');
   const head = $('#head');
   let at = -2;
+  // The top menu marks the section being read; nothing is marked above the story.
+  const menu = $$('.top nav a').map((a) => ({ a, el: $(a.hash) }));
+  const mark = () => {
+    const end = scrollY + innerHeight >= root.scrollHeight - 2;
+    const here = end ? menu.at(-1) : menu.filter((m) => m.el.getBoundingClientRect().top <= innerHeight * 0.35).at(-1);
+    menu.forEach((m) => {
+      if (m === here) m.a.setAttribute('aria-current', 'true');
+      else m.a.removeAttribute('aria-current');
+    });
+  };
   const follow = () => {
+    mark();
     const mid = innerHeight * 0.5;
     let active = -1;
     let progress = 0;
@@ -246,7 +257,7 @@
       const goal = () => {
         const box = el.getBoundingClientRect();
         const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
-        return scrollY + box.top - (block === 'center' ? (innerHeight - box.height) / 2 : margin);
+        return scrollY + box.top - (block === 'center' ? (innerHeight + margin - box.height) / 2 : margin);
       };
       const tick = (t) => {
         const k = calm ? 1 : Math.min(1, Math.max(0, (t - began) / 1500));
