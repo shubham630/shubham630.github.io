@@ -1,4 +1,5 @@
 @font-face{font-family:"Schibsted Grotesk";src:url(fonts/schibsted-grotesk.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:"Schibsted Grotesk";src:url(fonts/rupee.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+20B9}
 :root{
   color-scheme:light dark;
   --bg:light-dark(#fff,#170d20);
@@ -7,14 +8,14 @@
   --line:light-dark(#e6e0e9,#38274a);
   --band:light-dark(#2b1240,#26143a);
   --accent:light-dark(#a82a63,#ff9a7a);
-  /* Career ramp, first job to current job. It deepens in light mode and brightens in dark. */
-  --c1:light-dark(#f3ad3d,#7c4a9e);
-  --c2:light-dark(#ef8a45,#a04b9c);
-  --c3:light-dark(#e4624f,#c4528a);
-  --c4:light-dark(#cb4169,#e2646f);
-  --c5:light-dark(#a0317d,#f28458);
-  --c6:light-dark(#702b85,#f9ab52);
-  --c7:light-dark(#40206f,#fdd571);
+  /* One colour per company, the same in every chart and both themes. */
+  --c1:#d98c0a;
+  --c2:#e8743a;
+  --c3:#dd5249;
+  --c4:#cf3d6e;
+  --c5:#b03f93;
+  --c6:#8a4fb5;
+  --c7:#6a63d9;
 }
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -43,14 +44,16 @@ svg{display:block;width:100%;overflow:visible}
 h1{font-size:clamp(39px,5.1vw,66px);font-weight:750;line-height:1.02;letter-spacing:-.038em}
 .lead{font-size:clamp(18px,1.55vw,20px);margin-top:26px;max-width:33em;text-wrap:pretty}
 .hero .lead{color:#e6d9ee}
+.name{font-size:21px;font-weight:700;margin-bottom:18px}
+.proof{font-size:clamp(20px,2vw,26px);font-weight:650;line-height:1.3;color:#ffc15e;margin-top:20px}
 #intro{position:fixed;inset:0;z-index:8;display:grid;place-items:center;padding:24px;transition:opacity .8s;background:none;pointer-events:none}
 #intro p{font-size:clamp(30px,5vw,64px);font-weight:700;letter-spacing:-.03em;line-height:1.1;text-align:center;max-width:15em;opacity:0;transition:opacity .6s;text-wrap:balance}
 #intro p.on{opacity:1}
 #intro button{position:absolute;bottom:28px;right:max(20px,calc(50vw - 590px));padding:12px 0;color:#d9c6e6;pointer-events:auto}
 
 .opening #months circle{opacity:.4}
-.opening .hero h1,.opening .hero .lead,.opening .hero .links,.opening .top nav,.opening #theme,.opening figcaption,.opening #months a{opacity:0}
-.hero h1,.hero .lead,.hero .links,.top nav,figcaption,#months a{transition:opacity 1s}
+.opening .name,.opening .proof,.opening .hero h1,.opening .hero .lead,.opening .hero .links,.opening .top nav,.opening #theme,.opening figcaption,.opening #months a{opacity:0}
+.name,.proof,.hero h1,.hero .lead,.hero .links,.top nav,figcaption,#months a{transition:opacity 1s}
 .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .hero #play{background:#ffc15e;border-color:#ffc15e;color:#1c0b2b}
 .button{background:var(--ink);color:var(--bg);border:1px solid var(--ink);text-decoration:none;font-weight:600;padding:11px 24px;border-radius:99px}
@@ -172,6 +175,13 @@ h4+p{margin-top:10px}
 .projects b{font-size:34px;letter-spacing:-.03em;line-height:1.1;display:block}
 .projects h3{font-size:19px;letter-spacing:-.01em;margin-top:8px;line-height:1.25}
 .projects p{margin-top:6px}
+.case{border-top:1px solid var(--line);padding-block:26px 30px;margin-top:14px}
+.case h3{font-size:clamp(24px,2.4vw,30px);letter-spacing:-.02em}
+.case .at{margin-top:8px}
+.case dl{margin-top:16px}
+.case dl div{grid-template-columns:110px minmax(0,1fr);gap:2px 24px;border:0;padding-block:7px}
+.case dt{color:var(--soft);font-weight:400}
+.more{font-size:24px;border-top:1px solid var(--line);padding-top:28px}
 .at{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--soft)}
 .at a{padding-block:6px}
 
@@ -201,6 +211,7 @@ footer .quiet{background:none;color:#fff}
   #prologue{grid-template-columns:minmax(0,1fr)}
   #prologue img{max-width:240px}
   .edu .axis{margin-left:0}
+  .case dl div{grid-template-columns:minmax(0,1fr)}
   .firms{grid-template-columns:repeat(4,minmax(0,1fr))}
   .explore,.edu li,dl div{grid-template-columns:minmax(0,1fr)}
 }

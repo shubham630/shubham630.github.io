@@ -283,43 +283,39 @@
 
   // Projects
   const projects = [
-    ['exl', '+15%', 'Insurance AI strategy', 'Analytics and AI product strategy that expanded an enterprise insurance account.', ['AI products', 'Strategy']],
-    ['tripadvisor', '50M+', 'AI Travel Assistant', 'Instrumentation, experiments and root-cause analysis behind a new AI product.', ['AI products', 'Product analytics', 'A/B testing']],
-    ['tripadvisor', '+12%', 'Traveller conversion funnel', 'Found the behaviours that turn planners into bookers.', ['Product analytics']],
-    ['tripadvisor', '−35%', 'Self-service AI dashboards', 'Let teams answer their own questions, so fewer came back as requests.', ['AI products', 'BI and automation']],
-    ['tripadvisor', '−40%', 'Mixpanel rollout', 'Shortened the time from insight to decision across product and design.', ['Product analytics', 'BI and automation']],
-    ['tiger', '−60%', 'Real-time client reporting', 'Automated pipelines and dashboards that cut reporting latency.', ['BI and automation']],
-    ['dunzo', 'INR 1.8 Cr', 'Workforce planning', 'Monthly savings from statistical models of store staffing.', ['Forecasting', 'Operations']],
-    ['dunzo', 'INR 5 lakh', 'Dark-store replenishment', 'Less waste every day, from a time-series model across about 100 stores.', ['Forecasting', 'Operations']],
-    ['dunzo', '−55%', 'Last-mile delivery', 'Routing, batching, incentives and surge pricing to cut the cost of a task.', ['Operations']],
-    ['dunzo', '+12%', 'Basket-size experiments', 'Controlled tests on search, small-cart fees and category design.', ['A/B testing', 'Product analytics']],
-    ['dunzo', 'INR 1.1 Cr', 'Refund fraud prevention', 'Saved about this much each month by denying fraudulent claims.', ['Operations']],
-    ['zs', '90%+', 'Product launch forecasting', 'Forecast accuracy on $100M+ launches, built on 100M+ patient records.', ['Forecasting', 'Strategy']],
     ['zs', '$20M', 'MedTech sales force strategy', 'Yearly savings identified for one of the largest MedTech companies.', ['Strategy']],
-    ['axtria', '−50%', 'Physician sample automation', 'An R system that halved project delivery time.', ['BI and automation']],
+    ['zs', '90%', 'Product launch forecasting', 'Share of forecast revenue a US launch delivered in year one, modelled on 100M+ patient records.', ['Forecasting', 'Strategy']],
+    ['dunzo', '−55%', 'Last-mile delivery', 'Routing, batching, incentives and surge pricing to cut the cost of a task.', ['Operations']],
+    ['dunzo', '₹1.1 Cr', 'Refund fraud prevention', 'Saved about this much a month. A cost-benefit threshold decided which claims a bot could settle.', ['Operations']],
+    ['dunzo', '+12%', 'Basket-size experiments', 'Controlled tests on search, small-cart fees and category design.', ['A/B testing', 'Product analytics']],
+    ['tripadvisor', '50M+', 'AI Travel Assistant', 'Sessions measured through instrumentation, experiments and root-cause analysis.', ['AI products', 'Product analytics', 'A/B testing']],
+    ['tripadvisor', '+12%', 'Traveller conversion funnel', 'Found the behaviours that turn planners into bookers.', ['Product analytics']],
   ];
   const filters = $('.filters');
   const list = $('.projects');
   const dot = (id) => { const i = make('i'); i.style.setProperty('--c', job(id).color); return i; };
+  const cases = $$('.case').map((el) => ({ el, skills: el.dataset.skills.split('|'), id: el.textContent.includes('TripAdvisor') ? 'tripadvisor' : 'dunzo' }));
   const cards = projects.map(([id, result, title, text, skills]) => {
     const el = make('article', {},
       make('b', { textContent: result }),
       make('h3', { textContent: title }),
       make('p', { textContent: text }),
-      make('div', { className: 'at' }, dot(id), make('a', { href: '#' + id, textContent: job(id).name })));
+      make('div', { className: 'at' }, dot(id), job(id).name));
     list.append(el);
-    return { el, skills };
+    return { el, skills, id };
   });
+  const all = [...cases, ...cards];
   const apply = (skill) => {
     let shown = 0;
-    cards.forEach((c) => { c.el.hidden = !!skill && !c.skills.includes(skill); if (!c.el.hidden) shown++; });
+    all.forEach((c) => { c.el.hidden = !!skill && !c.skills.includes(skill); if (!c.el.hidden) shown++; });
     $$('button', filters).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.skill === skill)));
-    $('#count').textContent = skill ? `${shown} of ${cards.length} projects: ${skill}` : `All ${cards.length} projects`;
+    $('#count').textContent = skill ? `${shown} of ${all.length} projects: ${skill}` : `All ${all.length} projects`;
+    $('.more').hidden = cards.every((c) => c.el.hidden);
   };
-  ['', ...new Set(projects.flatMap((p) => p[4]))].forEach((skill) => {
+  ['', ...new Set(all.flatMap((p) => p.skills))].forEach((skill) => {
     const b = make('button', { type: 'button' }, make('span', { textContent: skill || 'All projects' }));
     b.dataset.skill = skill;
-    if (skill) b.append(make('span', { className: 'pips' }, ...projects.filter((p) => p[4].includes(skill)).map((p) => dot(p[0]))));
+    if (skill) b.append(make('span', { className: 'pips' }, ...all.filter((p) => p.skills.includes(skill)).map((p) => dot(p.id))));
     b.addEventListener('click', () => apply(b.getAttribute('aria-pressed') === 'true' ? '' : skill));
     filters.append(b);
   });
