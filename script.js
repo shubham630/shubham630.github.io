@@ -283,7 +283,7 @@
 
   // Projects
   const projects = [
-    ['exl', 'AI + BI', 'Ad-hoc analysis for account managers', 'Live today: AI built into BI, so account managers can answer their own questions instead of waiting on analysts.', ['AI products', 'BI and automation']],
+    ['exl', '80+', 'Ad-hoc analysis for account managers', 'Account managers using AI built into BI to answer their own questions instead of waiting on analysts.', ['AI products', 'BI and automation']],
     ['zs', '$20M', 'MedTech sales force strategy', 'Yearly savings identified for one of the largest MedTech companies.', ['Strategy']],
     ['zs', '90%', 'Product launch forecasting', 'Share of forecast revenue a US launch delivered in year one, modelled on 100M+ patient records.', ['Forecasting', 'Strategy']],
     ['dunzo', '−55%', 'Last-mile delivery', 'Routing, batching, incentives and surge pricing to cut the cost of a task.', ['Operations']],
