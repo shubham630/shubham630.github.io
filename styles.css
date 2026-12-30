@@ -68,7 +68,7 @@ circle{transition:transform .9s cubic-bezier(.3,.8,.25,1),opacity .5s,fill .5s}
 
 .band{background:var(--band);color:#fff;padding-block:clamp(56px,7vw,96px)}
 .highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 48px;margin-top:44px}
-#prologue{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:clamp(32px,7vw,96px);align-items:center;padding-top:clamp(56px,8vw,112px)}
+#prologue{display:grid;grid-template-columns:180px minmax(0,1fr);gap:clamp(28px,4.5vw,64px);align-items:center;padding-top:clamp(56px,8vw,112px)}
 #prologue img{display:block;width:100%;height:auto;border-radius:50%}
 #prologue p{font-size:clamp(18px,1.7vw,21px);margin-top:22px;max-width:32em;text-wrap:pretty}
 .short{padding-top:clamp(64px,8vw,112px)}
@@ -209,7 +209,7 @@ footer .quiet{background:none;color:#fff}
   .step,.step:last-child{min-height:0;padding-block:36px;scroll-margin-top:215px}
 
   #prologue{grid-template-columns:minmax(0,1fr)}
-  #prologue img{max-width:240px}
+  #prologue img{max-width:168px}
   .edu .axis{margin-left:0}
   .case dl div{grid-template-columns:minmax(0,1fr)}
   .firms{grid-template-columns:repeat(4,minmax(0,1fr))}

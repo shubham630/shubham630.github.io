@@ -283,6 +283,7 @@
 
   // Projects
   const projects = [
+    ['exl', '−94%', 'Insurance report automation', '1,000+ reports that typically refresh in 20 minutes instead of 6 hours.', ['BI and automation']],
     ['zs', '$20M', 'MedTech sales force strategy', 'Yearly savings identified for one of the largest MedTech companies.', ['Strategy']],
     ['zs', '90%', 'Product launch forecasting', 'Share of forecast revenue a US launch delivered in year one, modelled on 100M+ patient records.', ['Forecasting', 'Strategy']],
     ['dunzo', '−55%', 'Last-mile delivery', 'Routing, batching, incentives and surge pricing to cut the cost of a task.', ['Operations']],
