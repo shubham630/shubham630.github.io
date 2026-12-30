@@ -283,7 +283,7 @@
 
   // Projects
   const projects = [
-    ['exl', '−94%', 'Insurance report automation', '1,000+ reports that typically refresh in 20 minutes instead of 6 hours.', ['BI and automation']],
+    ['exl', 'AI + BI', 'Ad-hoc analysis for account managers', 'Live today: AI built into BI, so account managers can answer their own questions instead of waiting on analysts.', ['AI products', 'BI and automation']],
     ['zs', '$20M', 'MedTech sales force strategy', 'Yearly savings identified for one of the largest MedTech companies.', ['Strategy']],
     ['zs', '90%', 'Product launch forecasting', 'Share of forecast revenue a US launch delivered in year one, modelled on 100M+ patient records.', ['Forecasting', 'Strategy']],
     ['dunzo', '−55%', 'Last-mile delivery', 'Routing, batching, incentives and surge pricing to cut the cost of a task.', ['Operations']],
@@ -295,7 +295,7 @@
   const filters = $('.filters');
   const list = $('.projects');
   const dot = (id) => { const i = make('i'); i.style.setProperty('--c', job(id).color); return i; };
-  const cases = $$('.case').map((el) => ({ el, skills: el.dataset.skills.split('|'), id: el.textContent.includes('TripAdvisor') ? 'tripadvisor' : 'dunzo' }));
+  const cases = $$('.case').map((el) => ({ el, skills: el.dataset.skills.split('|'), id: jobs.find((j) => el.querySelector('.at').textContent.startsWith(j.name)).id }));
   const cards = projects.map(([id, result, title, text, skills]) => {
     const el = make('article', {},
       make('b', { textContent: result }),
